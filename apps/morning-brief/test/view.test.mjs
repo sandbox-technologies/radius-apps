@@ -156,6 +156,17 @@ test('host generation reason and required ceilings are separate from missing gra
   assert.equal(app.elements['run-now'].disabled, true)
 })
 
+test('selected agent and native configuration IDs are text-only discovery, never credentials or a run', async () => {
+  const app = await view({ generation: { available: false, unavailable: 'Agent needs authentication',
+    selectedAgent: { id: 'codex', label: '<img src=x>' }, agents: [{ id: 'codex', label: '<img src=x>' }] } })
+  assert.match(app.elements['host-generation'].textContent, /Selected agent: <img src=x> \(codex\)/)
+  assert.match(app.elements['host-generation'].textContent, /existing native sign-in/)
+  assert.match(app.elements['host-generation'].textContent, /Agent IDs for native configuration/)
+  assert.equal(app.elements['run-now'].disabled, true)
+  await app.click('run-now')
+  assert.equal(app.calls('invoke').length, 0)
+})
+
 test('ceilings come from the host and receipt independently, never constants or actual usage', async () => {
   const app = await view({ available: true, generation: { profile: 'restricted-generation', available: true, unavailable: null,
     usageBudget: { maxTotalTokens: 4096, maxCostUsd: 0.125 } } })

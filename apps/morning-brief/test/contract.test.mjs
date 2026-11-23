@@ -13,7 +13,7 @@ test('Morning Brief packages a local view and an agent descriptor, not an execut
   ])))
   assert.equal(validateAppBundleFiles(files).manifest.id, 'dev.radius.morning-brief')
   assert.equal(manifest.worker, undefined)
-  assert.equal(manifest.version, '1.1.0')
+  assert.equal(manifest.version, '1.2.0')
   assert.deepEqual(manifest.provides.views, { main: { title: 'Morning Brief', entry: 'ui/index.html', placement: 'tab' } })
   assert.deepEqual(Object.keys(manifest.provides.actions), ['generate'])
   assert.deepEqual(manifest.provides.actions.generate.implementation, {
@@ -63,6 +63,17 @@ test('schedule declaration is only a suggestion, with no enabled state or implic
   const changed = structuredClone(manifest)
   changed.provides.triggers.morning.enabled = true
   assert.throws(() => parseAppManifest(changed), { code: 'INVALID_ARGUMENT' })
+})
+
+test('agent choice is user configuration, never action-supplied credentials or policy', () => {
+  const configuration = { title: 'Brief', timeZone: 'UTC', agentHarnessId: 'radius.codex' }
+  validateAppValue(manifest.configurationSchema, configuration)
+  for (const agentHarnessId of ['', 'x'.repeat(201), null, 7, {}]) assert.throws(() =>
+    validateAppValue(manifest.configurationSchema, { ...configuration, agentHarnessId }), { code: 'INVALID_ARGUMENT' })
+  for (const key of ['apiKey', 'auth', 'environment', 'tools']) assert.throws(() =>
+    validateAppValue(manifest.configurationSchema, { ...configuration, [key]: 'not allowed' }), { code: 'INVALID_ARGUMENT' })
+  assert.throws(() => validateAppValue(manifest.provides.actions.generate.inputSchema,
+    { agentHarnessId: 'radius.other' }), { code: 'INVALID_ARGUMENT' })
 })
 
 test('result is an artifact ID, not report HTML or proof of opening a report', () => {

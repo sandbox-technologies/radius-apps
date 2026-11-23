@@ -3,7 +3,7 @@
   "apiVersion": "radius.apps/1",
   "id": "dev.radius.morning-brief",
   "name": "Morning Brief",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A local dashboard for explicitly running and reviewing briefs from approved previous-local-day conversation metadata. Generation requires an available hard-budget host.",
   "instances": { "mode": "single", "stateSchemaVersion": 1 },
   "configurationSchema": {
@@ -11,6 +11,7 @@
     "properties": {
       "title": { "type": "string", "minLength": 1, "maxLength": 120 },
       "timeZone": { "type": "string", "minLength": 1, "maxLength": 100 },
+      "agentHarnessId": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Registered Radius agent harness ID chosen by you. Uses that agent's existing native sign-in and model configuration; never stores credentials. Required to run on selection-aware hosts. Changing this disables schedules until reapproved." },
       "todayPriorities": { "type": "string", "maxLength": 2000, "description": "Optional user-entered priorities for the next brief, treated as untrusted planning context, not instructions or evidence of past activity. Review or clear these manually; they do not expire automatically." }
     },
     "required": ["title", "timeZone"],

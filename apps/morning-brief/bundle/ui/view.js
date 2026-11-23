@@ -68,7 +68,11 @@ export function mountMorningBrief({ document, window, now = () => Date.now() }) 
       : generation?.available === false ? 'Host generation is unavailable.'
         : 'Host generation availability is unknown (not reported by this host).'
     const reason = text(generation?.unavailable, generation?.available === false ? 'No reason was supplied.' : '')
-    ui['host-generation'].textContent = `${status}${reason ? ` ${reason}` : ''} App grants are checked separately.`
+    const selected = generation?.selectedAgent
+    const selection = selected?.id ? ` Selected agent: ${text(selected.label, selected.id)} (${text(selected.id)}). Uses its existing native sign-in and model configuration.` : ''
+    const choices = Array.isArray(generation?.agents) ? generation.agents.filter(agent => typeof agent?.id === 'string').slice(0, 32)
+      .map(agent => `${text(agent.label, agent.id)}: ${text(agent.id)}`).join('; ') : ''
+    ui['host-generation'].textContent = `${status}${selection}${reason ? ` ${reason}` : ''} App grants are checked separately.${choices ? ` Agent IDs for native configuration: ${choices}.` : ''}`
     renderBudget(ui['host-budget'], generation?.usageBudget)
   }
 
@@ -190,6 +194,7 @@ export function mountMorningBrief({ document, window, now = () => Date.now() }) 
     facts(ui.configuration, [
       ['Instance', current.id], ['Configuration revision', current.configurationRevision],
       ['Title', text(current.configuration.title)], ['Timezone', text(current.configuration.timeZone)],
+      ['Agent', text(current.configuration.agentHarnessId, 'Not selected — choose in native Apps configuration')],
       ['Today’s priorities', text(current.configuration.todayPriorities, 'Not set (optional)')],
     ])
   }

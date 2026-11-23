@@ -31,6 +31,16 @@ export interface AppGenerationDescription {
     available: boolean;
     usageBudget: Readonly<AppGenerationBudget>;
     unavailable: string | null;
+    /** User-selected native harness, pinned in configuration.agentHarnessId.
+     * Registration is not proof of authentication or generation availability. */
+    selectedAgent?: {
+        id: string;
+        label: string;
+    } | null;
+    agents?: {
+        id: string;
+        label: string;
+    }[];
 }
 export interface AppDescription {
     apiVersion: 'radius.apps/1';

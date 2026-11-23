@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 — selected native agent (unreleased)
+
+- Added optional `agentHarnessId` configuration and read-only display of the
+  selected Radius agent and registered IDs. Select and save in native Apps
+  management; the app never receives credentials or changes authentication.
+- Kept prompt, approved metadata context, schedule declaration and HTML output
+  in this app. Radius provides the reusable restricted `agent.run` capability.
+- Selection-aware hosts require an explicit choice, pin it to each admitted
+  configuration, and do not switch providers after auth expiry or removal.
+- Unsupported native budgets still fail closed. No model run, signing or
+  publication is part of this change. Existing configurations remain valid but
+  require agent selection before generation on the new host.
+
 ## 1.1.0 — explicit local dashboard (unreleased)
 
 - Added a local vanilla HTML/CSS/JS tab view with capability/grant discovery,

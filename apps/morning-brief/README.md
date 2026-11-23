@@ -6,12 +6,27 @@ advertises generation as unavailable. `generate` must fail with
 `CAPABILITY_UNAVAILABLE`; this app provides no fake report, ordinary-chat
 fallback, alternate provider, or broader runner.
 
-This bundle retains the `dev.radius.morning-brief` app ID. Version `1.1.0` adds
+This bundle retains the `dev.radius.morning-brief` app ID. Version `1.1.0` added
 a local vanilla HTML/CSS/JavaScript dashboard and a
 [public-SDK developer example](DEVELOPER.md). It contains the original agent
 action/prompt, not a JavaScript worker or provider SDK. There are no runtime npm
 dependencies, network requests, or Radius-internal APIs. Validation/build can
 run locally without executing the agent.
+
+Version `1.2.0` adds a user-selected Radius agent. In native Apps management,
+choose an agent for the instance and save the reviewed configuration. The
+host stores its registered ID as `agentHarnessId` and uses that harness's
+existing native sign-in and model configuration. No separate app API key is
+needed. Registered choices are not claims of authentication or generation
+support; the selected harness must pass the host's capability checks.
+
+Morning Brief owns its prompt, metadata request, schedule and report. Radius
+provides generic restricted generation, not a Morning Brief-specific runner.
+There is no automatic provider fallback. Changing the selection disables
+schedules pending reapproval; already admitted runs retain their selection.
+Existing configurations remain readable but need an explicit selection before
+running on a selection-aware host. Current bundled agents still fail the hard
+budget gate; selecting an authenticated agent does not bypass it.
 
 ## The app screen
 
@@ -54,7 +69,7 @@ pnpm check
 ```
 
 None of these commands installs an app, enables a schedule, grants capabilities,
-invokes a model, or launches Radius. Bundle bytes changed at `1.1.0`; use a new
+invokes a model, or launches Radius. Bundle bytes changed at `1.2.0`; use a new
 reviewed digest, never a previous immutable version/digest mapping.
 
 ## Requested access

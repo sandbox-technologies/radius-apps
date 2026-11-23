@@ -45,6 +45,15 @@ as admitted ceilings, never filled from the current description. Missing fields
 stay unknown. No host constant, token count, or USD limit is hard-coded into the
 view; a future host's different values are displayed as reported.
 
+Selection-aware hosts additionally expose `selectedAgent: { id, label } | null`
+and `agents: [{ id, label }]`. These contain registration metadata, never
+credentials. The native management surface writes `configuration.agentHarnessId`
+with user review; the app displays it read-only. No default/focused agent is
+implicitly selected, and registration alone does not prove readiness. The
+host passes the pinned prompt/context to the selected harness's restricted
+generation capability, never its general chat interface. The harness owns
+native authentication, model settings, cancellation and spending enforcement.
+
 Each extension is tested with `typeof sdk[name] === 'function'`. A missing
 method yields specific native-management guidance, not a made-up response or
 new worker action. Missing instance read support keeps Run now disabled. A
