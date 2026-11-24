@@ -167,6 +167,31 @@ test('selected agent and native configuration IDs are text-only discovery, never
   assert.equal(app.calls('invoke').length, 0)
 })
 
+test('subscription availability requires no token/USD cap and shows execution controls, not a spending promise', async () => {
+  const app = await view({ available: true, generation: { available: true, unavailable: null, authentication: 'subscription',
+    executionLimits: { timeoutMs: 120000, concurrentPerInstance: 1 }, selectedAgent: { id: 'codex', label: 'Codex' } } })
+  assert.equal(app.elements['run-now'].disabled, false)
+  assert.match(content(app.elements['host-budget']), /subscription/)
+  assert.match(content(app.elements['host-budget']), /Not required; provider usage limits apply/)
+  assert.match(content(app.elements['host-budget']), /120 seconds/)
+  assert.doesNotMatch(content(app.elements['host-budget']), /\$1|8,192|Unknown/)
+  assert.equal(app.calls('invoke').length, 0)
+})
+
+test('subscription receipts show actionable auth and usage failures without automatic retries', async () => {
+  for (const [code, expected] of [['AUTH_REQUIRED', /Reconnect your selected agent subscription/], ['USAGE_LIMIT_REACHED', /allowance resets/]]) {
+    const app = await view({ available: true })
+    app.setReceipt(receipt('failed', { authentication: 'subscription', error: { code } }))
+    await app.click('run-now')
+    assert.match(app.elements['run-message'].textContent, expected)
+    assert.match(content(app.elements['receipt-budget']), /subscription/)
+    assert.equal(app.calls('invoke').length, 1)
+    await app.tick(600000)
+    assert.equal(app.calls('invoke').length, 1)
+    app.close()
+  }
+})
+
 test('ceilings come from the host and receipt independently, never constants or actual usage', async () => {
   const app = await view({ available: true, generation: { profile: 'restricted-generation', available: true, unavailable: null,
     usageBudget: { maxTotalTokens: 4096, maxCostUsd: 0.125 } } })
@@ -182,8 +207,8 @@ test('ceilings come from the host and receipt independently, never constants or 
   await app.tick()
   assert.match(content(app.elements['receipt-budget']), /Unknown \(not reported\)/)
   assert.doesNotMatch(content(app.elements['receipt-budget']), /1,024|4,096|\$/)
-  assert.match(html, /Required ceilings · not actual usage/)
-  assert.match(html, /Admitted ceilings · not actual usage/)
+  assert.match(html, /Execution policy/)
+  assert.match(html, /Run authentication · legacy limits if recorded/)
 })
 
 test('older, incomplete, and malformed optional metadata stays unknown without invented ceilings', async () => {

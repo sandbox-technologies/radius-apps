@@ -3,6 +3,7 @@ import {
   APP_API_VERSION,
   APP_CAPABILITIES,
   APP_GENERATION_LIMITS,
+  APP_GENERATION_POLICY,
   APP_HOST_EVENTS,
   APP_JSON_LIMITS,
   APP_LIMITS,
@@ -15,7 +16,7 @@ import {
   validateAppBundlePath,
   validateAppSchema,
   validateAppValue
-} from "./chunk-K6GAENIY.js";
+} from "./chunk-WF4EALHN.js";
 
 // packages/radius-app-sdk/src/view.ts
 function getRadiusApp() {
@@ -29,6 +30,7 @@ export {
   APP_API_VERSION,
   APP_CAPABILITIES,
   APP_GENERATION_LIMITS,
+  APP_GENERATION_POLICY,
   APP_HOST_EVENTS,
   APP_JSON_LIMITS,
   APP_LIMITS,

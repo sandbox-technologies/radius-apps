@@ -3,8 +3,8 @@
   "apiVersion": "radius.apps/1",
   "id": "dev.radius.morning-brief",
   "name": "Morning Brief",
-  "version": "1.2.0",
-  "description": "A local dashboard for explicitly running and reviewing briefs from approved previous-local-day conversation metadata. Generation requires an available hard-budget host.",
+  "version": "1.3.0",
+  "description": "Generate and review briefs using your selected agent's subscription and approved previous-local-day conversation metadata. No separate API key or app spending cap required.",
   "instances": { "mode": "single", "stateSchemaVersion": 1 },
   "configurationSchema": {
     "type": "object",

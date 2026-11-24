@@ -10,11 +10,14 @@ export type JsonObject = {
 export type AppSchema = Record<string, unknown>;
 export declare const APP_CAPABILITIES: readonly ["storage.instance", "tabs.read", "tabs.layout", "chat.draft", "activity.read", "agent.run", "artifacts.write", "artifacts.read", "artifacts.open", "events.subscribe"];
 export type AppCapability = typeof APP_CAPABILITIES[number];
-/** Host-owned pre-spend ceilings, not caller options or measured usage. A host
- * must keep generation unavailable unless its selected harness enforces both. */
+/** Legacy budgeted-run ceilings, retained for reading historical receipts.
+ * New subscription runs do not require or promise a token/USD spending cap. */
 export declare const APP_GENERATION_LIMITS: Readonly<{
     maxTotalTokens: 8192;
     maxCostUsd: 1;
+}>;
+export declare const APP_GENERATION_POLICY: Readonly<{
+    authentication: "subscription";
 }>;
 export interface AppGenerationBudget {
     maxTotalTokens: number;
@@ -180,8 +183,10 @@ export interface AppRun {
     deadline: string;
     finishedAt?: string;
     logicalTime: string;
-    /** Admission snapshot for agent actions; absent on older receipts and workers. */
+    /** Historical hard-budget admission snapshot; new subscription runs omit it. */
     usageBudget?: AppGenerationBudget;
+    /** Explicit auth mode for new agent runs; historical budget receipts remain intact. */
+    authentication?: 'subscription';
     trigger?: {
         bindingId: string;
         revision: number;

@@ -28,12 +28,12 @@
             <section class="panel" aria-labelledby="availability-title">
               <div class="section-heading"><h2 id="availability-title">Your next brief</h2><span id="availability-badge" class="badge" data-tone="neutral">Checking host</span></div>
               <p id="availability" role="status" aria-live="polite">Checking the installed app’s capabilities…</p>
-              <p class="muted">This preview requires a qualified runner with enforceable hard pre-spend limits. Host availability and your approved grants are separate requirements.</p>
+              <p class="muted">Uses your selected agent’s subscription. No separate API key or app dollar/token cap is required. Your provider’s usage limits still apply; reaching them stops the run without switching to API billing.</p>
               <p class="muted">Choose your Radius agent in native Apps configuration. Morning Brief owns the prompt and report; Radius runs your chosen agent with its existing sign-in. No separate API key, credentials in this app, or automatic provider fallback.</p>
               <p id="host-generation" class="muted">Host generation availability and reason have not been reported yet.</p>
-              <h3>Required ceilings · not actual usage</h3>
+              <h3>Execution policy</h3>
               <dl id="host-budget" class="facts"></dl>
-              <p class="fine-print">These are host-reported admission requirements, not measured usage or proof that a runner enforces them. Missing values remain unknown.</p>
+              <p class="fine-print">Runs are cancellable, time-bounded and do not overlap for this instance. These safeguards are not billing limits. Legacy hosts may report older spending ceilings.</p>
               <div class="actions">
                 <button id="run-now" class="primary" type="button" disabled aria-describedby="availability">Run now <span aria-hidden="true">↗</span></button>
                 <button id="refresh" type="button" disabled>Refresh status</button>
@@ -47,9 +47,9 @@
               <div class="section-heading"><h2 id="receipt-title">Run receipt</h2><span id="run-status" class="badge" data-tone="neutral">No run selected</span></div>
               <p id="run-message" role="status" aria-live="polite">Choose Run now when available, or inspect a recent run below.</p>
               <dl id="receipt" class="facts"></dl>
-              <h3>Admitted ceilings · not actual usage</h3>
+              <h3>Run authentication · legacy limits if recorded</h3>
               <dl id="receipt-budget" class="facts"></dl>
-              <p class="fine-print">Only this receipt’s budget is shown. It is never filled from current host defaults or treated as tokens used or money spent.</p>
+              <p class="fine-print">This is the receipt’s own policy, never current defaults or measured usage. Historical budgeted receipts keep their original limits.</p>
               <ul id="effects" class="effects" aria-label="Reported run effects"></ul>
               <div class="actions">
                 <button id="check-run" type="button" disabled>Check receipt</button>

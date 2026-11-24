@@ -38,12 +38,13 @@ maintainer-owned dependency change; the four-method snapshot remains supported.
 These tests do not stand in for that export or verify a host bridge.
 
 Optional `describe().generation` contains `profile`, `available`, `unavailable`,
-and `usageBudget: { maxTotalTokens, maxCostUsd }`. The view shows its host reason
-independently from app grants and labels its budget as required ceilings, not
-actual usage or proof of enforcement. Optional receipt `usageBudget` is shown
-as admitted ceilings, never filled from the current description. Missing fields
-stay unknown. No host constant, token count, or USD limit is hard-coded into the
-view; a future host's different values are displayed as reported.
+`authentication: 'subscription'`, and execution controls such as timeout and
+per-instance concurrency. The view shows readiness independently from app
+grants. New runs require no app-defined token or USD ceiling. Provider usage
+limits still apply, and auth/usage failures never trigger an API-key fallback.
+Historical receipt `usageBudget` is displayed as previously admitted ceilings,
+not actual usage, and is never filled from the current description. Missing
+fields stay unknown; no host token count or USD limit is hard-coded into the view.
 
 Selection-aware hosts additionally expose `selectedAgent: { id, label } | null`
 and `agents: [{ id, label }]`. These contain registration metadata, never
@@ -108,8 +109,11 @@ uses an explicitly attributed priorities section, and does not treat titles as
 evidence of decisions, completed work, or unanswered conversation questions.
 It requires script-free, network-free HTML and separate publication/opening.
 Text assertions test these instructions, not model compliance or sanitization.
-Real generation remains blocked until the host has an enforceable hard-budget
-runner; do not introduce another provider or ordinary-chat fallback to demo it.
+Subscription generation requires a capable isolated native runner and native
+subscription sign-in, not a hard spending cap. Discovery exposes
+`authentication: 'subscription'` and `executionLimits`; new receipts record
+subscription auth without `usageBudget`. Older budgeted receipts remain readable.
+Do not introduce another provider, API-key billing or ordinary-chat fallback.
 
 ## Lifecycle and partial outcomes
 

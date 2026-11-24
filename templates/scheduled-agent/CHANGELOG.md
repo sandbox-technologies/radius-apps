@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — selected subscription agent
+
+- Added optional `agentHarnessId` for native agent selection.
+- Removed the obsolete hard-budget prerequisite; subscription authentication,
+  provider usage limits, permissions and isolation still apply.
+- Creation and installation remain inert; no live model execution is claimed.
+
 ## 0.1.1 — MIT source publication
 
 - Licensed the template under MIT and included the license notice in the bundle.

@@ -209,8 +209,10 @@ pending trigger decision, including callers that omit the optional guard.
 
 Agent actions use the `restricted-generation` profile, a local prompt,
 explicit approved context selectors, and an `html-artifact` result containing
-`artifactId`. Native generation is currently unavailable because an enforceable
-profile budget is not verified. Triggers are declarations, not enabled bindings.
+`artifactId`. New runs require a selected, supported subscription-authenticated
+harness, not an app-defined dollar/token cap. Provider usage limits still apply;
+auth/usage failures do not switch accounts or fall back to API billing. Historical
+budgeted receipts retain their original policy. Triggers are declarations, not enabled bindings.
 Installation never starts an agent or approves a schedule. See
 [permissions](permissions.md) and [testing](testing.md) for the remaining gates.
 

@@ -123,7 +123,7 @@ should record the exact app digest and host build, relevant profile, tested
 actions, grant decisions, and remaining gaps. It should check real bridge and
 isolation behavior, navigation/captured-target invalidation, state persistence,
 revocation, effects/receipt handling, and view accessibility/Reduced Motion.
-Agent/schedule verification additionally needs a capable hard-budget profile,
+Agent/schedule verification additionally needs a supported subscription-authenticated profile,
 explicit authorization, timezone/day-boundary tests, and artifact/delivery checks.
 
 Screenshots must be actual reviewed captures without unrelated private data.

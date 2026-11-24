@@ -1,6 +1,6 @@
 {
   "name": "@radius/apps-sdk",
-  "version": "0.1.0-experimental.4",
+  "version": "0.1.0-experimental.5",
   "type": "module",
   "license": "MIT",
   "description": "Generated public Radius Apps authoring contract",

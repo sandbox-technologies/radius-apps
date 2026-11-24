@@ -1,10 +1,11 @@
 # Morning Brief
 
-**Native generation is currently blocked.** The experimental production host
-does not expose a restricted agent profile with verified hard usage limits and
-advertises generation as unavailable. `generate` must fail with
-`CAPABILITY_UNAVAILABLE`; this app provides no fake report, ordinary-chat
-fallback, alternate provider, or broader runner.
+**Uses your selected agent's existing subscription.** No separate API key or
+app token/USD cap is required. The host must support subscription authentication
+and restricted execution, and the user must approve the app's access. Provider
+usage limits still apply. Auth/usage failures stop the run without an API-billing
+fallback, alternate account or automatic retry. This remains experimental;
+offline and fake-inference tests are not proof of a live generated brief.
 
 This bundle retains the `dev.radius.morning-brief` app ID. Version `1.1.0` added
 a local vanilla HTML/CSS/JavaScript dashboard and a
@@ -25,17 +26,18 @@ provides generic restricted generation, not a Morning Brief-specific runner.
 There is no automatic provider fallback. Changing the selection disables
 schedules pending reapproval; already admitted runs retain their selection.
 Existing configurations remain readable but need an explicit selection before
-running on a selection-aware host. Current bundled agents still fail the hard
-budget gate; selecting an authenticated agent does not bypass it.
+running on a selection-aware host. Version `1.3.0` removes the blanket hard-budget
+requirement for subscription work. Timeouts, cancellation, per-instance
+non-overlap, explicit schedule approval and tool/context isolation remain required.
 
 ## The app screen
 
 - Capability and grant availability, with Run now disabled until the host
   explicitly confirms availability, required grants, and a readable bound
-  instance. Grants do not enable the current unqualified generation runner.
+  instance. Grants cannot override authentication or execution restrictions.
 - The host's optional generation availability/reason is separate from grants.
-  Host and receipt budgets are labeled required/admitted ceilings, not actual
-  usage. Values come only from the host; omitted metadata stays unknown.
+  Subscription policy and execution controls are separate from billing limits.
+  Historical receipts may still show legacy budgets, never actual usage.
 - Current saved instance title, timezone, configuration revision, and optional
   priorities, rendered as text. No clock/focus-derived configuration, form,
   instance creation, or automatic action.
@@ -69,7 +71,7 @@ pnpm check
 ```
 
 None of these commands installs an app, enables a schedule, grants capabilities,
-invokes a model, or launches Radius. Bundle bytes changed at `1.2.0`; use a new
+invokes a model, or launches Radius. Bundle bytes changed at `1.3.0`; use a new
 reviewed digest, never a previous immutable version/digest mapping.
 
 ## Requested access
@@ -148,7 +150,7 @@ A paired local host functionally exercised the real dashboard, scoped metadata,
 cross-app artifact denial, configuration revisions, and revocation without model
 calls. Its complete native harness stayed non-passing because concurrent lab work
 changed the display inventory. The final in-page link fix has a unit regression;
-its native assertion still needs a quiet rerun. Real generation/budget enforcement
+its native assertion still needs a quiet rerun. Real subscription generation
 and signed release acceptance remain unverified.
 
 `screenshots` is intentionally empty: a local dashboard capture is not a generated

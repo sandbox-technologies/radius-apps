@@ -57,9 +57,11 @@ instances' triggers until reapproved.
 The app shows capability status, configuration, recent runs, receipts, saved
 reports, and schedule bindings when the host exposes the lifecycle methods.
 Unsupported methods produce an explanation, not a simulated successful result.
-**Real generation is still unavailable:** the reviewed native harness lacks a
-verified hard pre-spend budget. No alternate provider or ordinary-chat fallback
-is installed by this workflow. The app's Run now button remains disabled.
+Generation requires a selected, supported subscription-authenticated harness
+and the app's approved permissions. Choose the agent in native configuration;
+Run now stays disabled until readiness is confirmed. No hard dollar/token cap
+is required and no alternate provider, API key or ordinary-chat fallback is
+installed by this workflow. Offline tests do not prove live generation.
 
 ## Diagnostics and safe retries
 

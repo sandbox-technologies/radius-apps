@@ -3,14 +3,15 @@
   "apiVersion": "radius.apps/1",
   "id": "dev.radius.template.scheduled-agent",
   "name": "Daily Report",
-  "version": "0.1.1",
-  "description": "A restricted previous-local-day report descriptor. Native generation is currently unavailable.",
+  "version": "0.2.0",
+  "description": "A previous-local-day report using a selected subscription-authenticated restricted agent.",
   "instances": { "mode": "single", "stateSchemaVersion": 1 },
   "configurationSchema": {
     "type": "object",
     "properties": {
       "title": { "type": "string", "minLength": 1, "maxLength": 120 },
-      "timeZone": { "type": "string", "minLength": 1, "maxLength": 100 }
+      "timeZone": { "type": "string", "minLength": 1, "maxLength": 100 },
+      "agentHarnessId": { "type": "string", "minLength": 1, "maxLength": 200 }
     },
     "required": ["title", "timeZone"],
     "additionalProperties": false

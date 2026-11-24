@@ -9,8 +9,9 @@ export interface AppRunMetadata {
     createdAt: string;
     deadline: string;
     finishedAt?: string;
-    /** Host-owned admission ceiling for agent runs, not measured usage; absent on older receipts and workers. */
+    /** Historical hard-budget receipt, not measured usage or a subscription requirement. */
     usageBudget?: Readonly<AppGenerationBudget>;
+    authentication?: 'subscription';
     error?: {
         code: string;
     };
@@ -29,7 +30,13 @@ export type AppTriggerBindingMetadata = Readonly<AppTriggerBinding>;
 export interface AppGenerationDescription {
     profile: 'restricted-generation';
     available: boolean;
-    usageBudget: Readonly<AppGenerationBudget>;
+    /** Legacy hosts only; subscription execution does not require a monetary cap. */
+    usageBudget?: Readonly<AppGenerationBudget>;
+    authentication?: 'subscription';
+    executionLimits?: {
+        timeoutMs: number;
+        concurrentPerInstance: number;
+    };
     unavailable: string | null;
     /** User-selected native harness, pinned in configuration.agentHarnessId.
      * Registration is not proof of authentication or generation availability. */

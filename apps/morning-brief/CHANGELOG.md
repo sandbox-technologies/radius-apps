@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 — subscription execution policy (unreleased)
+
+- Use the selected agent's native subscription without a mandatory token/USD
+  cap. Provider usage limits still apply; no API-key or alternate-agent fallback.
+- Display subscription authentication, execution controls, auth-expiry and
+  usage-limit errors. Preserve historical budget receipts without fabricating caps.
+- Explicit permissions, schedule approval, cancellation, timeouts, per-instance
+  non-overlap and isolated generation remain host responsibilities.
+- No live model call, signing or catalog publication is part of this change.
+
 ## 1.2.0 — selected native agent (unreleased)
 
 - Added optional `agentHarnessId` configuration and read-only display of the

@@ -79,17 +79,18 @@ and a verified native create-if-empty primitive. The current adapter does not
 provide it, so that action is unavailable before admission. Do not use the new
 split pane, current focus, a send API, or a raw tab ID as a workaround.
 
-Morning Brief and the scheduled-agent starter need a restricted profile with
-enforceable hard usage limits. Current native generation is unavailable and
-must fail closed with `CAPABILITY_UNAVAILABLE`. App authors cannot add an
-ordinary-chat/provider fallback or disable the limit. Local mock tests do not
-change capability availability.
+Morning Brief and the scheduled-agent starter need a supported, selected
+subscription-authenticated restricted profile. New runs require no app-defined
+spending ceiling. Missing authentication, unsupported isolation and provider
+usage limits fail closed; apps cannot add an API-key/ordinary-chat fallback.
+Permissions, deadlines, cancellation and non-overlap remain required. Local
+mock tests do not prove native readiness or live generation.
 
 ## Schedules, artifacts, and partial effects
 
 A schedule declaration suggests an action/input/local time; it contains no
 enabled state. A later binding requires a separate user decision about instance,
-timezone, local time, usage limits, and delivery. Specify an IANA timezone;
+timezone, local time, selected agent, and delivery. Specify an IANA timezone;
 `previous-local-day` is a calendar interval in that zone, based on logical run
 time, not a rolling 24 hours. Radius must be running for schedules. A default
 suggestion must not be treated as approval.

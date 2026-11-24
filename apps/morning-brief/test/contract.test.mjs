@@ -13,7 +13,7 @@ test('Morning Brief packages a local view and an agent descriptor, not an execut
   ])))
   assert.equal(validateAppBundleFiles(files).manifest.id, 'dev.radius.morning-brief')
   assert.equal(manifest.worker, undefined)
-  assert.equal(manifest.version, '1.2.0')
+  assert.equal(manifest.version, '1.3.0')
   assert.deepEqual(manifest.provides.views, { main: { title: 'Morning Brief', entry: 'ui/index.html', placement: 'tab' } })
   assert.deepEqual(Object.keys(manifest.provides.actions), ['generate'])
   assert.deepEqual(manifest.provides.actions.generate.implementation, {

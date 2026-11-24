@@ -51,7 +51,14 @@ export function mountMorningBrief({ document, window, now = () => Date.now() }) 
   }
   const facts = (element, pairs) => element.replaceChildren(...pairs.flatMap(([label, value]) => [node('dt', label), node('dd', String(value))]))
 
-  function renderBudget(element, budget) {
+  function renderBudget(element, budget, policy) {
+    if (policy?.authentication === 'subscription') {
+      const timeout = policy.executionLimits?.timeoutMs
+      facts(element, [['Authentication', 'Selected agent subscription — no API-key fallback'],
+        ['App spending cap', 'Not required; provider usage limits apply'],
+        ...(Number.isSafeInteger(timeout) && timeout > 0 ? [['Run timeout', `${timeout / 1000} seconds`]] : [])])
+      return
+    }
     const tokens = budget?.maxTotalTokens
     const cost = budget?.maxCostUsd
     const unknown = 'Unknown (not reported)'
@@ -73,13 +80,13 @@ export function mountMorningBrief({ document, window, now = () => Date.now() }) 
     const choices = Array.isArray(generation?.agents) ? generation.agents.filter(agent => typeof agent?.id === 'string').slice(0, 32)
       .map(agent => `${text(agent.label, agent.id)}: ${text(agent.id)}`).join('; ') : ''
     ui['host-generation'].textContent = `${status}${selection}${reason ? ` ${reason}` : ''} App grants are checked separately.${choices ? ` Agent IDs for native configuration: ${choices}.` : ''}`
-    renderBudget(ui['host-budget'], generation?.usageBudget)
+    renderBudget(ui['host-budget'], generation?.usageBudget, generation)
   }
 
   function generationBlock() {
     if (disconnected || !description) return 'Host availability is not confirmed. Open this installed view through Radius Apps.'
     if (!description.installation.enabled) return 'This installation is disabled. Review it in native Apps management.'
-    if (description.generation?.available === false) return 'The host reports generation as unavailable; see its reason and required ceilings below. Grants cannot override this.'
+    if (description.generation?.available === false) return 'The selected agent is unavailable; see the host reason below. Grants cannot override authentication or isolation requirements.'
     if (!description.actions.generate || description.actions.generate.unavailable !== null) {
       return `Generation unavailable: ${text(description.actions.generate?.unavailable, 'the host has not confirmed availability')}. No alternative runner will be used.`
     }
@@ -236,9 +243,11 @@ export function mountMorningBrief({ document, window, now = () => Date.now() }) 
     const pairs = [['Run ID', receipt.id], ['Instance', text(receipt.instanceId)], ['Created', text(receipt.createdAt)],
       ['Deadline', text(receipt.deadline)], ['Finished', text(receipt.finishedAt, 'Not finished')]]
     if (receipt.error?.code) pairs.push(['Error code', text(receipt.error.code)])
+    if (receipt.error?.code === 'AUTH_REQUIRED') ui['run-message'].textContent = 'Reconnect your selected agent subscription in Radius Settings. No API-key fallback or automatic retry was used.'
+    if (receipt.error?.code === 'USAGE_LIMIT_REACHED') ui['run-message'].textContent = 'Your agent reported a usage limit. Try again after its allowance resets. No API-key fallback or automatic retry was used.'
     if (receipt.status === 'succeeded') pairs.push(['Artifact ID', text(receipt.result?.artifactId, 'Missing from success receipt — inspect native management')])
     facts(ui.receipt, pairs)
-    renderBudget(ui['receipt-budget'], receipt.usageBudget)
+    renderBudget(ui['receipt-budget'], receipt.usageBudget, receipt)
     ui.effects.replaceChildren(...receipt.effects.map(effect => node('li', `${text(effect.method)} — ${text(effect.status)} · ${text(effect.at)}`)))
     if (!receipt.effects.length) ui.effects.append(node('li', 'No effects are recorded in this receipt. This is not a rollback guarantee.'))
     renderRuns()
