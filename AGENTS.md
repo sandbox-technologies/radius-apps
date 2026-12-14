@@ -9,7 +9,7 @@ internals, add privileged preload/IPC access, or assume current browser focus.
 - Keep all runtime assets local. No install hooks or remote executable code.
 - Treat unit-test host doubles as developer aids, not security sandboxes.
 - Installation must not enable schedules, start agents, or approve permissions.
-- Agent generation and the Focus Layout draft action remain unavailable on the current experimental host.
+- Agent generation requires a supported selected subscription-authenticated harness; schema validity alone does not prove readiness. The Focus Layout draft action remains unavailable on the current experimental host.
 - PR validation has no signing secrets. Signing is a separate maintainer-approved workflow.
 - Do not publish, grant a license, add trust keys, enable schedules, or invoke models as an incidental test.
 - Preserve immutable version/digest mappings and security revocations when updating a catalog.

@@ -220,7 +220,7 @@ export async function createApp(root, slug, template) {
   files['bundle/radius-app.json'] = bundleFiles['radius-app.json'];
   files['README.md'] = own(files, 'README.md')
     ? encode(decodeAppText(Buffer.from(files['README.md'], 'base64')).replaceAll(oldName, title))
-    : encode(`# ${title}\n\nExperimental ${template} scaffold. Edit app.json and bundle/radius-app.json, then run pnpm app validate ${slug}.\n\nNo permissions or schedules are enabled by creation or build. Agent generation and native chat.draft remain unavailable on the current experimental host. Node tests are not a security sandbox.\n`);
+    : encode(`# ${title}\n\nExperimental ${template} scaffold. Edit app.json and bundle/radius-app.json, then run pnpm app validate ${slug}.\n\nNo permissions or schedules are enabled by creation or build. Agent generation requires a supported selected subscription-authenticated harness; native chat.draft remains unavailable on the current experimental host. Node tests are not a security sandbox.\n`);
   if (!own(files, 'CHANGELOG.md')) files['CHANGELOG.md'] = encode('# Changelog\n\n## 0.1.0\n\n- Initial local scaffold. Not published.\n');
   if (!Object.keys(files).some((name) => /^test\/[^/]+\.test\.mjs$/.test(name))) files['test/contract.test.mjs'] = encode(`import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { readFile } from 'node:fs/promises';\nimport { parseAppJson, parseAppManifest } from '@radius/apps-sdk';\n\n// Contract check only. Node tests are trusted code, not a security sandbox.\ntest('manifest is valid', async () => {\n  const source = await readFile(new URL('../bundle/radius-app.json', import.meta.url), 'utf8');\n  assert.equal(parseAppManifest(parseAppJson(source)).schemaVersion, 2);\n});\n`);
   validateDirectoryFiles(files);
@@ -254,7 +254,7 @@ export function installGuidance(app) {
 
 function warnings(app, log) {
   const capabilities = Object.values(app.manifest.requires).map((requirement) => requirement.capability);
-  if (capabilities.includes('agent.run')) log(`${app.slug}: agent generation is unavailable on the current experimental host; schema validity does not imply runtime support.`);
+  if (capabilities.includes('agent.run')) log(`${app.slug}: agent generation requires a supported selected subscription-authenticated harness; schema validity does not imply runtime support.`);
   if (capabilities.includes('chat.draft')) log(`${app.slug}: native chat.draft is unavailable on the current experimental host.`);
 }
 

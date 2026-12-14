@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "slug": "morning-brief",
   "title": "Morning Brief",
-  "summary": "A restricted scheduled-report contract; native agent generation is currently blocked.",
+  "summary": "Morning briefs through your selected agent's subscription, with explicit runs, approved schedules and saved reports.",
   "status": "experimental",
   "license": "MIT",
   "authors": [{ "name": "Radius Apps contributors" }],

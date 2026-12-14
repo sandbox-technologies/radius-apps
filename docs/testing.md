@@ -42,7 +42,7 @@ objects, and a passed schema check do not isolate hostile code.
 | Public SDK / bundle validation | Manifest/schema/path correctness, referenced entries, canonical bundle bytes/digest | App behavior, permission consent, native support |
 | Worker unit tests | Calls made to a local host double, JSON results, state/conflict/error logic | Native target capture, broker enforcement, worker isolation |
 | View DOM/SDK doubles | Document SDK call shape, receipt handling, text rendering, event refresh/teardown | Actual preload injection, CSP, navigation containment, accessibility/layout in Radius |
-| Agent descriptor/prompt tests | Approved scope declarations, local prompt presence, result shape, disabled schedule defaults | Model output safety, budget enforcement, successful generation |
+| Agent descriptor/prompt tests | Approved scope declarations, local prompt presence, result shape, disabled schedule defaults | Native subscription authentication, tool isolation, model output safety, successful generation |
 | Host integration / packaged runtime tests | Real host behavior covered by that exact test/build | Other platforms, configurations, or untested features |
 
 The main Radius project owns code-conformance and runtime integration coverage.
@@ -104,12 +104,16 @@ bridge honestly; do not inject a success fallback into the installed app.
 - Focus Layout: split calls and errors; intended future split/draft sequencing
   and partial failure with a hypothetical mock draft port. The real draft action
   remains blocked before admission. A passing mock does not remove that blocker.
-- Morning Brief: manifest, prompt, requirements, schedule declaration, and
-  artifact-ID result schema only. No model calls or reports are generated.
+- Morning Brief: manifest/prompt/requirements, configuration compatibility and
+  bounds, disabled schedule declaration, and artifact-ID schema; actual view
+  controller tests with trusted DOM/SDK doubles cover availability, grants,
+  explicit invocation, receipts/cancellation, bounded checking, report access,
+  lifecycle teardown, and older-host behavior. No real model calls or generated
+  reports are claimed by these unit tests.
 - Interactive/background templates: real worker functions with local doubles;
   the interactive template also exercises its view contract.
 - Scheduled-agent template: offline descriptor/prompt checks only. No provider,
-  budget, scheduler, HTML sanitizer, or artifact-delivery claim is made.
+  subscription readiness, scheduler, HTML sanitizer, or artifact-delivery claim is made.
 
 ## Native verification is a separate, explicit gate
 
@@ -119,7 +123,7 @@ should record the exact app digest and host build, relevant profile, tested
 actions, grant decisions, and remaining gaps. It should check real bridge and
 isolation behavior, navigation/captured-target invalidation, state persistence,
 revocation, effects/receipt handling, and view accessibility/Reduced Motion.
-Agent/schedule verification additionally needs a capable hard-budget profile,
+Agent/schedule verification additionally needs a supported subscription-authenticated profile,
 explicit authorization, timezone/day-boundary tests, and artifact/delivery checks.
 
 Screenshots must be actual reviewed captures without unrelated private data.

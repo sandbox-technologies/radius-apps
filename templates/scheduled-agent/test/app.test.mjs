@@ -33,6 +33,8 @@ test('the trigger has no enabled state, delivery, or implicit timezone', () => {
   assert.throws(() => parseAppManifest(changed), { code: 'INVALID_ARGUMENT' })
   assert.throws(() => validateAppValue(manifest.configurationSchema, { title: 'Report' }), { code: 'INVALID_ARGUMENT' })
   validateAppValue(manifest.configurationSchema, { title: 'Report', timeZone: 'America/Los_Angeles' })
+  validateAppValue(manifest.configurationSchema, { title: 'Report', timeZone: 'America/Los_Angeles', agentHarnessId: 'codex' })
+  assert.throws(() => validateAppValue(manifest.configurationSchema, { title: 'Report', timeZone: 'America/Los_Angeles', agentHarnessId: '' }), { code: 'INVALID_ARGUMENT' })
 })
 
 test('the result schema describes an artifact ID, not a generated-report test result', () => {
