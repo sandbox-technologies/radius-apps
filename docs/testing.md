@@ -42,7 +42,7 @@ objects, and a passed schema check do not isolate hostile code.
 | Public SDK / bundle validation | Manifest/schema/path correctness, referenced entries, canonical bundle bytes/digest | App behavior, permission consent, native support |
 | Worker unit tests | Calls made to a local host double, JSON results, state/conflict/error logic | Native target capture, broker enforcement, worker isolation |
 | View DOM/SDK doubles | Document SDK call shape, receipt handling, text rendering, event refresh/teardown | Actual preload injection, CSP, navigation containment, accessibility/layout in Radius |
-| Agent descriptor/prompt tests | Approved scope declarations, local prompt presence, result shape, disabled schedule defaults | Model output safety, budget enforcement, successful generation |
+| Agent descriptor/prompt tests | Approved scope declarations, local prompt presence, result shape, disabled schedule defaults | Native subscription authentication, tool isolation, model output safety, successful generation |
 | Host integration / packaged runtime tests | Real host behavior covered by that exact test/build | Other platforms, configurations, or untested features |
 
 The main Radius project owns code-conformance and runtime integration coverage.
@@ -113,7 +113,7 @@ bridge honestly; do not inject a success fallback into the installed app.
 - Interactive/background templates: real worker functions with local doubles;
   the interactive template also exercises its view contract.
 - Scheduled-agent template: offline descriptor/prompt checks only. No provider,
-  budget, scheduler, HTML sanitizer, or artifact-delivery claim is made.
+  subscription readiness, scheduler, HTML sanitizer, or artifact-delivery claim is made.
 
 ## Native verification is a separate, explicit gate
 

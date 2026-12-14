@@ -227,8 +227,11 @@ serialized context share the host's input-size ceiling; all bindings share a
 500-record maximum.
 
 `describe().generation` discloses host capability availability separately from
-missing app grants, and reports the required `usageBudget`. Agent run receipts
-snapshot this budget. The current ceilings are 8,192 total tokens and USD 1;
-these are admission limits, **not actual usage or evidence of enforcement**.
-Generation remains unavailable unless the host's selected harness can enforce
-both before spending. Older hosts may omit the added description/receipt fields.
+missing app grants. It reports subscription authentication and execution controls
+such as timeouts and per-instance concurrency, not a required spending ceiling.
+New agent receipts record `authentication: 'subscription'`; historical receipts
+may retain `usageBudget`, which is neither actual usage nor a requirement for
+new subscription runs. Provider usage limits still apply. Unsupported runtime
+versions or isolation, absent authentication, and usage failures remain visible
+failures, without an account switch or API-billing fallback. Older hosts may omit
+the added description/receipt fields; callers must check availability explicitly.

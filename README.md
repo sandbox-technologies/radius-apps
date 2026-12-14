@@ -42,7 +42,8 @@ For a compatible developer-preview host, use the explicit-profile
 [`radius apps dev` edit/review/reload workflow](docs/development.md). It does not
 approve grants, start agents, or enable schedules. Morning Brief now includes a
 local dashboard for exercising the scoped lifecycle API; real generation remains
-blocked until a budget-enforcing harness is qualified.
+blocked until the selected subscription-authenticated harness is qualified for
+restricted execution. No separate app API key or token/USD spending cap is required.
 
 Create your own example:
 
@@ -59,8 +60,9 @@ pnpm app build my-app
 - [Focus Layout](apps/focus-layout/README.md): actions scoped to a captured tab.
   Split-only is implemented; the draft action is unavailable on the current host.
 - [Morning Brief](apps/morning-brief/README.md): scheduled-agent and saved-HTML
-  artifact design. Generation remains unavailable until the host can enforce its
-  usage budget. Installing never starts it or enables a schedule.
+  artifact design using the selected agent's existing subscription. Generation
+  requires verified authentication and restricted execution. Installing never
+  starts it or enables a schedule.
 - [Scheduled Report Lab](apps/scheduled-report-lab/README.md): deterministic,
   explicitly synthetic HTML used to test scheduling and artifact publication
   without model calls. Publication and background opening are separate grants;

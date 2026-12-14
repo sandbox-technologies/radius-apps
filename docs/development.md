@@ -84,12 +84,15 @@ schedules. Cancel a run or disable a binding explicitly in management.
 
 ## Preview limits
 
-Individual immutable snapshots are bounded, but accumulated review snapshots do
-not yet have an aggregate host-owned quota or retention policy. Repeated edited
-reviews can grow disk usage; `--no-open` does not prevent this. Closing a tab does
-not reclaim the native experimental host's 64 partition reservations per browser-
-context lifetime. Stop on a resource-limit error and restart the dedicated development
-host as appropriate; never bypass limits or delete a live host store. Schedules currently require
+The current host bounds accumulated bundle snapshots to 64 MiB encoded on disk
+and 512 records per profile. Repeated reviews consume that quota; there is no
+automatic snapshot collector or review expiry, and `--no-open` does not avoid
+snapshot storage. Quota exhaustion rejects new admission without deleting data;
+restarting does not reset it. Older preview hosts may lack the aggregate quota.
+Closing a tab does not reclaim the native experimental host's 64 partition
+reservations per browser-context lifetime. Restarting a dedicated development
+host can reset that native lifetime, not its persistent bundle quota. Stop on a
+resource-limit error; never bypass limits or delete a live host store. Schedules currently require
 Radius to be running. Developer validation, mock tests, and this workflow do not
 establish production signing, publisher trust, real agent execution, or catalog
 readiness.
